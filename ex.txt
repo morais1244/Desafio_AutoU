@@ -1,0 +1,7 @@
+{
+    "text": "Prezados da equipe de suporte,\n\nEstou entrando em contato para reportar um problema com a plataforma. Ao tentar gerar o relatório de vendas do mês de agosto, o sistema apresenta o erro '500 - Internal Server Error' e a página fica em branco.\n\nJá tentei limpar o cache do navegador e acessar por uma janela anônima, mas o problema persiste. Poderiam verificar o que está ocorrendo? Preciso deste relatório com urgência para a reunião de fechamento amanhã.\n\nFico no aguardo de um retorno.\n\nAtenciosamente,\nAna Costa\nAnalista Financeira"
+}
+
+{
+    "text": "Olá pessoal,\n\nSó passando para desejar a todos um excelente final de semana e agradecer pela ajuda de toda a equipe no projeto Alpha, que finalizamos ontem. Foi um trabalho incrível!\n\nAbraços,\nCarlos Mendes"
+}

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>📧 AutoU - Classificador Inteligente de Emails</title>
+        <link rel="stylesheet" href="/styles.css" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            rel="stylesheet"
+        />
+        <!-- PDF.js for PDF text extraction -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    </head>
+    <body>
+        <!-- Background Animation -->
+        <div class="background-animation">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <div class="logo-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>AutoU AI</h1>
+                            <p class="tagline">
+                                Classificador Inteligente de Emails
+                            </p>
+                        </div>
+                    </div>
+                    <div class="header-description">
+                        <p>
+                            ✨ Analise automaticamente seus emails e receba
+                            sugestões de resposta personalizadas
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-wrapper">
+                <!-- Welcome Card -->
+                <section class="welcome-card" id="welcomeCard">
+                    <div class="card elegant-card">
+                        <div class="card-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h2>Como funciona?</h2>
+                        <div class="steps-grid">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h3>📁 Envie seu email</h3>
+                                    <p>Cole o texto ou arraste arquivos</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h3>🤖 IA Analisa</h3>
+                                    <p>Nossa IA classifica automaticamente</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h3>💡 Receba Sugestão</h3>
+                                    <p>Obtenha resposta personalizada</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Input Section -->
+                <section class="input-section">
+                    <div class="card elegant-card">
+                        <div class="input-tabs">
+                            <button
+                                class="tab-button active"
+                                onclick="switchTab('text')"
+                            >
+                                <i class="fas fa-keyboard"></i>
+                                Texto
+                            </button>
+                            <button
+                                class="tab-button"
+                                onclick="switchTab('file')"
+                            >
+                                <i class="fas fa-upload"></i>
+                                Arquivos
+                            </button>
+                        </div>
+
+                        <!-- Text Input Tab -->
+                        <div class="tab-content" id="textTab">
+                            <div class="input-wrapper">
+                                <label for="emailText" class="input-label">
+                                    <i class="fas fa-edit"></i>
+                                    Cole o texto do seu email aqui
+                                </label>
+                                <div class="textarea-wrapper">
+                                    <textarea
+                                        id="emailText"
+                                        placeholder="Exemplo: Olá, estou com problemas para acessar minha conta no sistema. Poderia me ajudar? Meu usuário é joao123..."
+                                        rows="8"
+                                    ></textarea>
+                                    <div class="textarea-footer">
+                                        <span class="char-counter"
+                                            >0 caracteres</span
+                                        >
+                                        <button
+                                            class="clear-btn"
+                                            onclick="clearText()"
+                                            title="Limpar texto"
+                                        >
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button
+                                    class="analyze-btn primary-btn"
+                                    id="analyzeTextBtn"
+                                >
+                                    <div class="btn-content">
+                                        <i class="fas fa-brain"></i>
+                                        <span>Analisar Email</span>
+                                    </div>
+                                    <div class="btn-ripple"></div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- File Upload Tab -->
+                        <div class="tab-content hidden" id="fileTab">
+                            <div class="upload-zone" id="uploadZone">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <h3>Arraste seus arquivos aqui</h3>
+                                <p>ou clique para selecionar</p>
+                                <div class="file-types">
+                                    <span class="file-type">.txt</span>
+                                    <span class="file-type">.eml</span>
+                                    <span class="file-type">.msg</span>
+                                    <span class="file-type">.pdf</span>
+                                </div>
+                                <input
+                                    type="file"
+                                    id="fileInput"
+                                    accept=".txt,.eml,.msg,.pdf"
+                                    multiple
+                                    hidden
+                                />
+                            </div>
+
+                            <div
+                                class="file-list"
+                                id="fileList"
+                                style="display: none"
+                            >
+                                <div class="file-list-header">
+                                    <h4>
+                                        <i class="fas fa-list"></i> Arquivos
+                                        selecionados
+                                    </h4>
+                                    <button
+                                        class="process-files-btn primary-btn"
+                                        id="processFilesBtn"
+                                    >
+                                        <i class="fas fa-cog"></i>
+                                        Processar Arquivos
+                                    </button>
+                                </div>
+                                <div class="file-items" id="fileItems"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Examples -->
+                <section class="examples-section">
+                    <div class="card elegant-card">
+                        <div class="card-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Exemplos Rápidos</h3>
+                        </div>
+                        <div class="examples-grid">
+                            <div
+                                class="example-item"
+                                onclick="useExample('produtivo')"
+                            >
+                                <div class="example-icon productive">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <div class="example-content">
+                                    <h4>Email Produtivo</h4>
+                                    <p>
+                                        "Preciso de ajuda para acessar minha
+                                        conta..."
+                                    </p>
+                                </div>
+                            </div>
+                            <div
+                                class="example-item"
+                                onclick="useExample('improdutivo')"
+                            >
+                                <div class="example-icon unproductive">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="example-content">
+                                    <h4>Email de Agradecimento</h4>
+                                    <p>"Muito obrigado pela ajuda de ontem!"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Results Section -->
+                <section class="results-section hidden" id="resultsSection">
+                    <div class="card elegant-card result-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Resultado da Análise</h3>
+                        </div>
+                        <div id="singleResult"></div>
+                    </div>
+                </section>
+
+                <!-- Batch Results Section -->
+                <section
+                    class="batch-results-section hidden"
+                    id="batchResultsSection"
+                >
+                    <div class="card elegant-card">
+                        <div class="card-header">
+                            <div class="header-left">
+                                <i class="fas fa-table"></i>
+                                <h3>Análise em Lote</h3>
+                            </div>
+                            <div class="header-actions">
+                                <button class="secondary-btn" id="downloadBtn">
+                                    <i class="fas fa-download"></i>
+                                    Baixar CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="batch-summary" id="batchSummary"></div>
+
+                        <div class="results-table-container">
+                            <table class="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <i class="fas fa-file"></i> Arquivo
+                                        </th>
+                                        <th>
+                                            <i class="fas fa-tag"></i> Categoria
+                                        </th>
+                                        <th>
+                                            <i class="fas fa-comment"></i>
+                                            Resposta Sugerida
+                                        </th>
+                                        <th>
+                                            <i class="fas fa-check-circle"></i>
+                                            Status
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resultsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Statistics Section -->
+                <section class="stats-section hidden" id="statsSection">
+                    <div class="card elegant-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-pie"></i>
+                            <h3>Estatísticas</h3>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card productive">
+                                <div class="stat-icon">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div
+                                        class="stat-number"
+                                        id="productiveCount"
+                                    >
+                                        0
+                                    </div>
+                                    <div class="stat-label">Produtivos</div>
+                                </div>
+                            </div>
+                            <div class="stat-card unproductive">
+                                <div class="stat-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div
+                                        class="stat-number"
+                                        id="unproductiveCount"
+                                    >
+                                        0
+                                    </div>
+                                    <div class="stat-label">Improdutivos</div>
+                                </div>
+                            </div>
+                            <div class="stat-card error">
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="errorCount">
+                                        0
+                                    </div>
+                                    <div class="stat-label">Erros</div>
+                                </div>
+                            </div>
+                            <div class="stat-card total">
+                                <div class="stat-icon">
+                                    <i class="fas fa-list"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="totalCount">
+                                        0
+                                    </div>
+                                    <div class="stat-label">Total</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>AutoU AI</h4>
+                        <p>Classificação inteligente de emails com IA</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Recursos</h4>
+                        <ul>
+                            <li><a href="/docs">API Documentation</a></li>
+                            <li>
+                                <a href="#" onclick="showInfo()">Como usar</a>
+                            </li>
+                            <li><a href="#" onclick="showAbout()">Sobre</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Status</h4>
+                        <div class="api-status" id="apiStatus">
+                            <i class="fas fa-circle"></i>
+                            <span>Verificando...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>
+                        &copy; 2025 Desafio AutoU. Desenvolvido para
+                        classificação inteligente de emails.
+                    </p>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Loading Modal -->
+        <div class="modal-overlay hidden" id="loadingModal">
+            <div class="modal loading-modal">
+                <div class="loading-content">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                    </div>
+                    <h3>Analisando emails...</h3>
+                    <p id="loadingMessage">Processando seus dados com IA</p>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <script>
+            // Configure PDF.js worker
+            if (typeof pdfjsLib !== "undefined") {
+                pdfjsLib.GlobalWorkerOptions.workerSrc =
+                    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            }
+        </script>
+        <script src="/script.js"></script>
+    </body>
+</html>
